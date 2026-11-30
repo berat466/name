@@ -20,13 +20,33 @@
 
 ## 2. Oyun tarzı
 - **Kamera: FPS (birinci şahıs).** Ekranda oyuncunun kolları, elleri ve kılıcı görünür.
-- **Dövüş: Mordhau benzeri gerçekçi, yönlü yakın dövüş** (mekaniği ilham, içerik kopya değil).
-  - Saldırı tuşu basılıyken **fare hareket yönü kesiş açısını belirler**: dikey, iki yana yatay, çaprazlar; 0–360° kesintisiz. Ayrıca dürtme.
-  - Kesiş animasyonu oynar, **kol IK ile farenin noktasına bükülür.**
-  - Kesiş sırasında kamerayı çevirmek vuruşu hızlandırır/geciktirir (drag).
-  - **Parry, riposte, feint, stamina.** Stamina biterse blok kırılır.
-  - **Hasar kılıcın gerçek izinden (hitbox)** hesaplanır. Yeterli savuruş hızı yoksa hasar yok. İskelet kılıcın geçtiği çizgiden kesilir/dağılır.
-  - Kılıç ağzı açısı (jam için Q/E veya fare tekerleği): düz ağız = temiz kesik; yassı = az hasar, itme.
+- **Dövüş: VR gibi serbest kılıç + Mordhau benzeri gerçekçilik** (mekaniği ilham, içerik kopya değil).
+
+### Kontroller
+| Tuş | İşlev |
+|---|---|
+| Fare | Kamerayı çevirir (normal) |
+| **Sol tık basılı + fare sürükleme** | **Serbest kılıç kontrolü (360°).** Kamera durur, fare kılıçlı eli sürer (IK). Dikey, iki yana yatay, çapraz, her açı. Bırakınca fare yeniden kamerayı çevirir. |
+| **Sağ tık** | **Saplama**, kılıcın o an baktığı yöne |
+| **Ctrl basılı** | **Blok / parry.** Doğru anda basmak parry, basılı tutmak blok (stamina harcar). |
+| W A S D | Hareket |
+| Boşluk | Kaçınma |
+| Q (öneri) | Kalkan büyüsü |
+| E (öneri) | Saldırı büyüsü |
+
+- **Ekranda küre, daire, ok, yön göstergesi YOK.** Kılıç ve kol ne olduğunu kendisi gösterir. En fazla savuruş sırasında hafif bir kesik izi (trail).
+- **Hasar savuruş hızından gelir:** yavaş hareket kesmez, hızlı savuruş keser. Hasar kılıcın gerçek izinden (hitbox) hesaplanır; iskelet kılıcın geçtiği çizgiden kesilir/dağılır.
+- Parry sonrası riposte; stamina biterse blok kırılır.
+- **Ctrl güvenliği:** Ctrl+W/Ctrl+T gibi tarayıcı kısayolları oyun tarafından engellenemez. Oyun açıkken `beforeunload` ile "Siteden ayrılmak istiyor musunuz?" onayı istenir; Chrome tam ekranda Keyboard Lock API ile Ctrl kısayolları yakalanır.
+
+### Yetenekler
+1. **Kalkan büyüsü (aktif):** Kısa süreli koruma, gelen hasarı emer. Bekleme süreli.
+2. **Saldırı büyüsü (aktif):** Uzaktan hasar. Türü karar verilmedi (kılıçtan fırlayan kesik dalgası / kum patlaması / başka).
+3. **Kılıç Ustalığı (pasif):** Kılıç kullandıkça seviye atlar, stat puanıyla değil.
+   - Sv.1: Temel.
+   - Sv.2: Gereken savuruş hızı eşiği düşer, hasar +%10.
+   - Sv.3: Kritik şansı artar, stamina tüketimi azalır.
+   - İleri seviyeler: parry penceresi uzar, özel kesişler açılır. Ana oyuna taşınır.
 - **Düşman yoğunluğu:** Çölde çok sayıda iskelet (dalga dalga değil, dağınık), piramit içinde tek zor boss. Soulslike ağırlığında dövüş, hack-and-slash kadar kalabalık değil.
 
 ## 3. Dünya
@@ -106,3 +126,5 @@
 3. Open Game Jam'in teması ve yapay zekâ ile üretilmiş asset kuralı (Tripo/Meshy modelleri için kritik).
 4. Gizemli kötü karakterin modeli ne zaman/nasıl gelecek?
 5. İskelet ve Anubis silahlarının türü.
+6. Saldırı büyüsünün türü.
+7. Yetenek tuşları Q/E olarak kalsın mı?
